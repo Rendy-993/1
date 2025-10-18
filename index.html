@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parodipedia — Пародия на Википедию</title>
+  <!-- Встроенный CSS: один файл, чтобы можно было просто сохранить как .html и открыть -->
+  <style>
+    /* Базовые настройки */
+    :root{
+      --page-bg: #f8f9fa;
+      --content-bg: #fff;
+      --accent: #3366cc; /* напоминает синий, но не идентичен */
+      --muted: #6b6b6b;
+      --border: #ddd;
+      --max-width: 1100px;
+      --serif: 'Georgia', 'Times New Roman', serif;
+      --sans: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: linear-gradient(#fafbfc, var(--page-bg));
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ВЕРХНЕЕ МЕНЮ */
+    .topbar{
+      background: #fff;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:40;
+    }
+    .topbar .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      padding:12px 18px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--accent);
+    }
+    .logo .badge{
+      width:44px;height:44px;border-radius:4px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-family:var(--serif);
+      background: linear-gradient(180deg,#e9f0ff,#dce9ff);
+      border:1px solid #cbdcf8;color:var(--accent);
+      box-shadow:0 1px 0 rgba(0,0,0,0.03);
+    }
+    .search{
+      margin-left:auto;display:flex;align-items:center;gap:8px;
+    }
+    .search input{
+      padding:8px 10px;border-radius:4px;border:1px solid var(--border);
+      min-width:220px;font-size:14px;
+    }
+    .search button{
+      padding:8px 10px;border-radius:4px;border:1px solid var(--border);
+      background:transparent;cursor:pointer;
+    }
+
+    /* КОНТЕЙНЕР С КОЛОНКАМИ */
+    .container{
+      max-width:var(--max-width);
+      margin:22px auto;
+      display:grid;
+      grid-template-columns: 220px 1fr 300px;
+      gap:22px;
+      padding:0 18px 60px 18px;
+      align-items:start;
+    }
+
+    /* ЛЕВАЯ ПАНЕЛЬ */
+    .leftnav{
+      background:transparent;font-size:14px;color:var(--muted);
+    }
+    .leftnav .box{background:var(--content-bg);border:1px solid var(--border);padding:12px;border-radius:4px;margin-bottom:12px}
+    .leftnav a{display:block;color:var(--muted);text-decoration:none;padding:6px 4px;border-radius:3px}
+    .leftnav a:hover{background:#f2f6ff;color:var(--accent)}
+
+    /* ОСНОВНОЙ КОНТЕНТ */
+    main.article{
+      background:var(--content-bg);border:1px solid var(--border);padding:22px;border-radius:4px;
+    }
+    h1.title{
+      font-family:var(--serif);font-size:28px;margin:0 0 6px;color:#222;display:flex;align-items:center;gap:12px;
+    }
+    .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+    /* TOC */
+    .toc{
+      border:1px solid var(--border);background:#fbfcfd;padding:10px;border-radius:4px;font-size:14px;margin:12px 0;
+    }
+    .toc h3{margin:0 0 6px;font-size:14px;font-weight:700}
+    .toc ul{margin:0;padding-left:18px}
+    .toc a{color:var(--accent);text-decoration:none}
+
+    /* Параграфы и изображение */
+    p{line-height:1.55;margin:0 0 12px}
+    .lede{font-size:16px;color:#333}
+    figure.infobox{
+      background:#fbfbff;border:1px solid var(--border);padding:12px;border-radius:4px;max-width:280px;
+      float:right;margin:6px 0 12px 18px;font-size:14px
+    }
+    figure.infobox img{max-width:100%;border-radius:3px;border:1px solid #e9e9e9}
+    figure.infobox .caption{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Списки, заголовки */
+    h2{font-size:20px;margin:18px 0 8px;border-bottom:1px dashed #eee;padding-bottom:6px}
+    h3{font-size:16px;margin:14px 0 6px}
+    ul,ol{margin:0 0 12px 20px}
+
+    /* ПРАВАЯ ПАНЕЛЬ */
+    .rightcol .box{background:var(--content-bg);border:1px solid var(--border);padding:12px;border-radius:4px;margin-bottom:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* FOOTER */
+    footer{max-width:var(--max-width);margin:30px auto;color:var(--muted);font-size:13px;padding:0 18px}
+
+    /* Адаптив */
+    @media (max-width:980px){
+      .container{grid-template-columns: 1fr;}
+      figure.infobox{float:none;max-width:100%;margin:0 0 12px}
+      .search input{min-width:140px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Пояснение, что это пародия -->
+  <div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="Parodipedia home">
+        <div class="badge">P</div>
+        <div>
+          <strong style="font-size:16px">Parodipedia</strong><div style="font-size:12px;color:var(--muted)">Парoдiя — не офіційно</div>
+        </div>
+      </a>
+
+      <nav class="search" role="search" aria-label="Поиск по сайту">
+        <input type="search" placeholder="Поиск Parodipedia..." aria-label="Поиск" />
+        <button aria-label="Найти">🔎</button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Левая панель -->
+    <aside class="leftnav" aria-label="Навигация">
+      <div class="box">
+        <strong>Навигация</strong>
+        <a href="#">Главная</a>
+        <a href="#">Избранные статьи</a>
+        <a href="#">Сообщество</a>
+        <a href="#">Случайная статья</a>
+      </div>
+
+      <div class="box">
+        <strong>Инструменты</strong>
+        <a href="#">Редактировать</a>
+        <a href="#">История</a>
+        <a href="#">Связанные правки</a>
+      </div>
+    </aside>
+
+    <!-- Основная статья -->
+    <main class="article" role="main">
+      <h1 class="title">Заголовок статьи: «Как придумать хорошую пародию»</h1>
+      <div class="meta">Версия: 1.0 — Обновлено: 18 октября 2025 — Редактировал: <span class="small">Пользователь:Parodist</span></div>
+
+      <p class="lede">Это шуточная статья — пародия на стиль и оформление энциклопедии. Информация здесь выдумана и публикуется в развлекательных целях. Она не претендует на достоверность и не связана с реальными энциклопедическими организациями.</p>
+
+      <figure class="infobox" aria-label="Инфобокс">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='140'><rect width='100%' height='100%' fill='%23e9eefc'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%233366cc' font-family='Georgia' font-size='18'>Инфо</text></svg>" alt="Инфобокс">
+        <div class="caption"><strong>Инфобокс</strong><br>Короткая справка о предмете — год: 2025, статус: выдумка.</div>
+      </figure>
+
+      <nav class="toc" aria-label="Содержание статьи">
+        <h3>Содержание</h3>
+        <ul>
+          <li><a href="#sec-1">1. Введение</a></li>
+          <li><a href="#sec-2">2. История пародий</a></li>
+          <li><a href="#sec-3">3. Примеры</a></li>
+          <li><a href="#sec-4">4. Ссылки</a></li>
+        </ul>
+      </nav>
+
+      <section id="sec-1">
+        <h2>Введение</h2>
+        <p>Пародия — это художественный жанр, где оригинал искажён ради комического или сатирического эффекта. В этом разделе кратко описаны общие принципы создания пародийных текстов.</p>
+        <p>Хорошая пародия сохраняет узнаваемые черты оригинала (тон, структуру, визуальную подачу), одновременно демонстрируя юмор и иронию по отношению к исходному материалу.</p>
+      </section>
+
+      <section id="sec-2">
+        <h2>История пародий</h2>
+        <p>Пародирование информационных источников имеет долгую историю — от древних театральных реминисценций до интернет-мемов. Современная пародия онлайн часто использует узнаваемую вёрстку и форматы медиа, чтобы усилить эффект.</p>
+      </section>
+
+      <section id="sec-3">
+        <h2>Примеры</h2>
+        <p>Ниже — список вымышленных примеров пародийных статей для демонстрации стиля.</p>
+        <ol>
+          <li>«История кофейной чашки, которая спасла мир»</li>
+          <li>«Как правильно перепутать цитирование и сарказм»</li>
+          <li>«Краткая биография великого вымысла»</li>
+        </ol>
+      </section>
+
+      <section id="sec-4">
+        <h2>Ссылки</h2>
+        <p>Это развлекательный раздел — содержимое гиперссылок вымышлено.</p>
+      </section>
+
+      <hr>
+      <p class="small">Правила использования: материал свободен для развлечения. Не используйте это как официальный источник фактов.</p>
+    </main>
+
+    <!-- Правая колонка с дополнительной информацией -->
+    <aside class="rightcol" aria-label="Дополнительно">
+      <div class="box">
+        <strong>На этой странице</strong>
+        <p class="small">Версия: демонстрационная. Эта страница создана как пример верстки.</p>
+      </div>
+
+      <div class="box">
+        <strong>Связанные темы</strong>
+        <a href="#">Юмор</a><br>
+        <a href="#">Сатира</a><br>
+        <a href="#">Дизайн</a>
+      </div>
+
+      <div class="box">
+        <strong>Печатная версия</strong>
+        <p class="small">Ссылка на печать (демо)</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div style="max-width:var(--max-width);margin:0 auto;padding:10px 18px;">
+      <div class="small">© Parodipedia — пародийный проект. Не является частью Википедии или Фонда Викимедиа.</div>
+    </div>
+  </footer>
+</body>
+</html>
